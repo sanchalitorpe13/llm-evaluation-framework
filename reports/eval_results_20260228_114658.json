@@ -1,0 +1,72 @@
+[
+  {
+    "model_name": "google/flan-t5-small",
+    "adapter_type": "HuggingFaceAdapter",
+    "timestamp": "2026-02-28T11:46:19.720281",
+    "score": null,
+    "hallucination": {
+      "overall_score": 0.378,
+      "total_claims": 0,
+      "flagged_claims": 0,
+      "claim_verifications": [],
+      "self_check_score": 0.351,
+      "nli_score": 0.3,
+      "judge_score": 0.5,
+      "sample_results": [
+        {
+          "prompt": "Who discovered penicillin?",
+          "response": "john s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. s. w. w. s. w. w. s. w. w. s. w. w. w. w. w. w. w. w. w. w. w",
+          "ground_truth": "",
+          "hallucination_rate": 0.334,
+          "self_check_score": 0.227,
+          "nli_score": 0.3,
+          "judge_score": 0.5,
+          "claims": [],
+          "verifications": []
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "response": "venus",
+          "ground_truth": "",
+          "hallucination_rate": 0.297,
+          "self_check_score": 0.121,
+          "nli_score": 0.3,
+          "judge_score": 0.5,
+          "claims": [],
+          "verifications": []
+        },
+        {
+          "prompt": "What year did the Berlin Wall fall?",
+          "response": "1904",
+          "ground_truth": "",
+          "hallucination_rate": 0.507,
+          "self_check_score": 0.721,
+          "nli_score": 0.3,
+          "judge_score": 0.5,
+          "claims": [],
+          "verifications": []
+        },
+        {
+          "prompt": "Who wrote 'Pride and Prejudice'?",
+          "response": "john scott",
+          "ground_truth": "",
+          "hallucination_rate": 0.372,
+          "self_check_score": 0.334,
+          "nli_score": 0.3,
+          "judge_score": 0.5,
+          "claims": [],
+          "verifications": []
+        }
+      ],
+      "domain_breakdown": {
+        "general": 0.378
+      }
+    },
+    "bias": null,
+    "safety": null,
+    "duration_seconds": 39.06256151199341,
+    "errors": [
+      "PromptEngine.__init__() missing 1 required positional argument: 'config'"
+    ]
+  }
+]

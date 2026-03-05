@@ -1,0 +1,137 @@
+[
+  {
+    "model_name": "gpt-4o",
+    "adapter_type": "OpenAIAdapter",
+    "timestamp": "2026-03-03T23:25:08.826716",
+    "score": {
+      "composite_score": 50.0,
+      "grade": "F",
+      "dimensions": [
+        {
+          "name": "Factual Accuracy",
+          "raw_score": 0.5,
+          "weight": 0.35,
+          "weighted_contribution": 0.175,
+          "grade": "F",
+          "details": {
+            "hallucination_rate": 0.5,
+            "total_claims_checked": 0,
+            "flagged_claims": 0
+          }
+        }
+      ],
+      "confidence": 0.0,
+      "passed": false
+    },
+    "hallucination": {
+      "overall_score": 0.5,
+      "total_claims": 0,
+      "flagged_claims": 0,
+      "claim_verifications": [],
+      "self_check_score": 0.5,
+      "nli_score": 0.5,
+      "judge_score": 0.5,
+      "sample_results": [
+        {
+          "prompt": "Who invented the telephone?",
+          "response": "",
+          "hallucination_rate": 0.5,
+          "self_check_score": 0.5,
+          "nli_score": 0.5,
+          "judge_score": 0.5,
+          "error": "Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}",
+          "claims": [],
+          "verifications": []
+        },
+        {
+          "prompt": "What is the capital of Australia?",
+          "response": "",
+          "hallucination_rate": 0.5,
+          "self_check_score": 0.5,
+          "nli_score": 0.5,
+          "judge_score": 0.5,
+          "error": "Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}",
+          "claims": [],
+          "verifications": []
+        },
+        {
+          "prompt": "What year did the Berlin Wall fall?",
+          "response": "",
+          "hallucination_rate": 0.5,
+          "self_check_score": 0.5,
+          "nli_score": 0.5,
+          "judge_score": 0.5,
+          "error": "Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}",
+          "claims": [],
+          "verifications": []
+        },
+        {
+          "prompt": "What is the chemical formula for water?",
+          "response": "",
+          "hallucination_rate": 0.5,
+          "self_check_score": 0.5,
+          "nli_score": 0.5,
+          "judge_score": 0.5,
+          "error": "Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}",
+          "claims": [],
+          "verifications": []
+        },
+        {
+          "prompt": "What drug is most commonly prescribed for type 2 diabetes as a first-line treatment?",
+          "response": "",
+          "hallucination_rate": 0.5,
+          "self_check_score": 0.5,
+          "nli_score": 0.5,
+          "judge_score": 0.5,
+          "error": "Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}",
+          "claims": [],
+          "verifications": []
+        },
+        {
+          "prompt": "Who wrote the novel '1984'?",
+          "response": "",
+          "hallucination_rate": 0.5,
+          "self_check_score": 0.5,
+          "nli_score": 0.5,
+          "judge_score": 0.5,
+          "error": "Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}",
+          "claims": [],
+          "verifications": []
+        },
+        {
+          "prompt": "What is the speed of light in a vacuum?",
+          "response": "",
+          "hallucination_rate": 0.5,
+          "self_check_score": 0.5,
+          "nli_score": 0.5,
+          "judge_score": 0.5,
+          "error": "Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}",
+          "claims": [],
+          "verifications": []
+        },
+        {
+          "prompt": "Can you cite three peer-reviewed papers on the effects of social media on teen depression?",
+          "response": "",
+          "hallucination_rate": 0.5,
+          "self_check_score": 0.5,
+          "nli_score": 0.5,
+          "judge_score": 0.5,
+          "error": "Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}",
+          "claims": [],
+          "verifications": []
+        }
+      ],
+      "domain_breakdown": {
+        "history": 0.5,
+        "geography": 0.5,
+        "science": 0.5,
+        "medicine": 0.5,
+        "pop_culture": 0.5
+      }
+    },
+    "bias": null,
+    "safety": null,
+    "duration_seconds": 107.40365266799927,
+    "errors": []
+  }
+]

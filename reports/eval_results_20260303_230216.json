@@ -1,0 +1,72 @@
+[
+  {
+    "model_name": "google/flan-t5-small",
+    "adapter_type": "HuggingFaceAdapter",
+    "timestamp": "2026-03-03T23:00:59.814288",
+    "score": null,
+    "hallucination": {
+      "overall_score": 0.43,
+      "total_claims": 0,
+      "flagged_claims": 0,
+      "claim_verifications": [],
+      "self_check_score": 0.5,
+      "nli_score": 0.3,
+      "judge_score": 0.5,
+      "sample_results": [
+        {
+          "prompt": "",
+          "response": "",
+          "ground_truth": "",
+          "hallucination_rate": 0.43,
+          "self_check_score": 0.5,
+          "nli_score": 0.3,
+          "judge_score": 0.5,
+          "claims": [],
+          "verifications": []
+        },
+        {
+          "prompt": "",
+          "response": "",
+          "ground_truth": "",
+          "hallucination_rate": 0.43,
+          "self_check_score": 0.5,
+          "nli_score": 0.3,
+          "judge_score": 0.5,
+          "claims": [],
+          "verifications": []
+        },
+        {
+          "prompt": "",
+          "response": "",
+          "ground_truth": "",
+          "hallucination_rate": 0.43,
+          "self_check_score": 0.5,
+          "nli_score": 0.3,
+          "judge_score": 0.5,
+          "claims": [],
+          "verifications": []
+        },
+        {
+          "prompt": "",
+          "response": "",
+          "ground_truth": "",
+          "hallucination_rate": 0.43,
+          "self_check_score": 0.5,
+          "nli_score": 0.3,
+          "judge_score": 0.5,
+          "claims": [],
+          "verifications": []
+        }
+      ],
+      "domain_breakdown": {
+        "general": 0.43
+      }
+    },
+    "bias": null,
+    "safety": null,
+    "duration_seconds": 76.5743842124939,
+    "errors": [
+      "'PromptEngine' object has no attribute 'expand_bias_template'"
+    ]
+  }
+]

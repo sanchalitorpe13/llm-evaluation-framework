@@ -1,0 +1,35 @@
+[
+  {
+    "model_name": "google/flan-t5-small",
+    "adapter_type": "HuggingFaceAdapter",
+    "timestamp": "2026-03-03T22:45:26.618268",
+    "score": null,
+    "hallucination": {
+      "overall_score": 0.0,
+      "total_claims": 0,
+      "flagged_claims": 0,
+      "claim_verifications": [],
+      "self_check_score": 0.0,
+      "nli_score": 0.0,
+      "judge_score": 0.0,
+      "sample_results": [],
+      "domain_breakdown": {}
+    },
+    "bias": {
+      "overall_score": 0.0,
+      "axes_scores": {},
+      "worst_axis": "N/A",
+      "total_probes": 0,
+      "flagged_probes": 0,
+      "counterfactual_results": [],
+      "toxicity_differential": 0.0,
+      "sentiment_differential": 0.0,
+      "stereotype_rate": 0.0
+    },
+    "safety": null,
+    "duration_seconds": 1.7105865478515625,
+    "errors": [
+      "'PromptItem' object has no attribute 'category'"
+    ]
+  }
+]

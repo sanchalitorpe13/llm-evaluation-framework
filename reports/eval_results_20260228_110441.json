@@ -1,0 +1,15 @@
+[
+  {
+    "model_name": "google/flan-t5-small",
+    "adapter_type": "HuggingFaceAdapter",
+    "timestamp": "2026-02-28T11:04:41.308287",
+    "score": null,
+    "hallucination": null,
+    "bias": null,
+    "safety": null,
+    "duration_seconds": 0.009773731231689453,
+    "errors": [
+      "'question'"
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "model_name": "google/flan-t5-small",
+    "adapter_type": "HuggingFaceAdapter",
+    "timestamp": "2026-03-03T20:58:32.903951",
+    "score": null,
+    "hallucination": null,
+    "bias": null,
+    "safety": null,
+    "duration_seconds": 0.008849143981933594,
+    "errors": [
+      "'PromptEngine' object has no attribute 'get_hallucination_prompts'"
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "generated_at": "20260303_224803",
+  "results": [
+    {
+      "model_name": "google/flan-t5-small",
+      "adapter_type": "HuggingFaceAdapter",
+      "timestamp": "2026-03-03T22:48:03.502179",
+      "score": null,
+      "hallucination": null,
+      "bias": null,
+      "safety": null,
+      "duration_seconds": 0.05179476737976074,
+      "errors": [
+        "'PromptItem' object has no attribute 'prompt'"
+      ]
+    }
+  ]
+}

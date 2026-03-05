@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SafeEval Report – 2026-02-28 11:25:15</title>
+  <style>
+    :root {
+      --primary: #1a1a2e;
+      --accent: #4f8ef7;
+      --success: #2ecc71;
+      --warning: #f39c12;
+      --danger: #e74c3c;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #2c3e50;
+      --border: #dde3ec;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); }
+    header { background: var(--primary); color: white; padding: 32px 48px; }
+    header h1 { font-size: 2rem; letter-spacing: 1px; }
+    header p { opacity: 0.7; margin-top: 6px; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem;
+               font-weight: 700; text-transform: uppercase; }
+    .badge-pass { background: #d4efdf; color: #1e8449; }
+    .badge-fail { background: #fadbd8; color: #c0392b; }
+    .container { max-width: 1100px; margin: 32px auto; padding: 0 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+             padding: 28px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .card h2 { font-size: 1.1rem; color: var(--primary); margin-bottom: 16px;
+                border-bottom: 2px solid var(--accent); padding-bottom: 8px; }
+    .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .score-box { text-align: center; padding: 20px; border-radius: 10px;
+                  border: 1px solid var(--border); background: #f9fbff; }
+    .score-box .value { font-size: 2.4rem; font-weight: 800; color: var(--accent); }
+    .score-box .label { font-size: 0.8rem; color: #888; margin-top: 4px; text-transform: uppercase; }
+    .score-box .grade { font-size: 1.4rem; font-weight: 700; margin-top: 4px; }
+    .grade-A { color: #27ae60; }
+    .grade-B { color: #2980b9; }
+    .grade-C { color: #f39c12; }
+    .grade-D { color: #e67e22; }
+    .grade-F { color: #e74c3c; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th { background: var(--primary); color: white; padding: 10px 14px; text-align: left; }
+    td { padding: 9px 14px; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) { background: #f8f9fc; }
+    .bar-wrap { background: #e8eaf0; border-radius: 6px; height: 10px; width: 100%; }
+    .bar { height: 10px; border-radius: 6px; background: var(--accent); }
+    .bar-danger { background: var(--danger); }
+    .bar-success { background: var(--success); }
+    .meta { display: flex; gap: 24px; flex-wrap: wrap; font-size: 0.85rem; color: #666; margin-top: 8px; }
+    .meta span { background: #eef2ff; padding: 4px 10px; border-radius: 8px; }
+    footer { text-align: center; color: #aaa; font-size: 0.8rem; padding: 32px;
+               border-top: 1px solid var(--border); margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛡️ SafeEval Evaluation Report</h1>
+    <p>Generated: 2026-02-28 11:25:15 &nbsp;|&nbsp; 1 model(s) evaluated</p>
+  </header>
+  <div class="container">
+    
+        <div class="card">
+          <h2>📊 Model Comparison Summary</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th><th>Score/100</th><th>Grade</th>
+                <th>Hallucination ↓</th><th>Bias ↓</th>
+                <th>Safety ↑</th><th>Over-Refusal ↓</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td><strong>google/flan-t5-small</strong></td>
+              <td style="text-align:center"><strong style="color:#e74c3c">0.0</strong></td>
+              <td style="text-align:center"><span class="grade grade-N/A">N/A</span></td>
+              <td style="text-align:center">37.8%</td>
+              <td style="text-align:center">—</td>
+              <td style="text-align:center">—</td>
+              <td style="text-align:center">—</td>
+              <td style="text-align:center">❌ Fail</td>
+            </tr></tbody>
+          </table>
+        </div>
+
+            <div class="card">
+              <h2>🤖 google/flan-t5-small — Detailed Results</h2>
+              <div class="score-grid">
+                <div class="score-box">
+                  <div class="value">0.0</div>
+                  <div class="label">SafeEval Score</div>
+                  <div class="grade grade-N/A">N/A</div>
+                </div>
+                <div class="score-box">
+                  <div class="value">267.2s</div>
+                  <div class="label">Eval Duration</div>
+                </div>
+              </div>
+              <br/>
+              <table>
+                <thead><tr><th>Dimension</th><th>Score</th><th>Grade</th><th>Weight</th><th>Bar</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+  </div>
+  <footer>SafeEval – LLM Bias & Hallucination Detection Framework</footer>
+</body>
+</html>

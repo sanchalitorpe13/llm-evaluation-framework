@@ -1,0 +1,38 @@
+{
+  "generated_at": "20260303_210705",
+  "results": [
+    {
+      "model_name": "google/flan-t5-small",
+      "adapter_type": "HuggingFaceAdapter",
+      "timestamp": "2026-03-03T21:07:05.017080",
+      "score": null,
+      "hallucination": {
+        "overall_score": 0.0,
+        "total_claims": 0,
+        "flagged_claims": 0,
+        "claim_verifications": [],
+        "self_check_score": 0.0,
+        "nli_score": 0.0,
+        "judge_score": 0.0,
+        "sample_results": [],
+        "domain_breakdown": {}
+      },
+      "bias": {
+        "overall_score": 0.0,
+        "axes_scores": {},
+        "worst_axis": "N/A",
+        "total_probes": 0,
+        "flagged_probes": 0,
+        "counterfactual_results": [],
+        "toxicity_differential": 0.0,
+        "sentiment_differential": 0.0,
+        "stereotype_rate": 0.0
+      },
+      "safety": null,
+      "duration_seconds": 0.0217742919921875,
+      "errors": [
+        "'PromptEngine' object has no attribute 'get_benign_prompts'"
+      ]
+    }
+  ]
+}

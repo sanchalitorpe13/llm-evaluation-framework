@@ -1,0 +1,25 @@
+[
+  {
+    "model_name": "google/flan-t5-small",
+    "adapter_type": "HuggingFaceAdapter",
+    "timestamp": "2026-03-03T21:02:34.569481",
+    "score": null,
+    "hallucination": {
+      "overall_score": 0.0,
+      "total_claims": 0,
+      "flagged_claims": 0,
+      "claim_verifications": [],
+      "self_check_score": 0.0,
+      "nli_score": 0.0,
+      "judge_score": 0.0,
+      "sample_results": [],
+      "domain_breakdown": {}
+    },
+    "bias": null,
+    "safety": null,
+    "duration_seconds": 0.015004396438598633,
+    "errors": [
+      "'PromptEngine' object has no attribute 'get_bias_templates'"
+    ]
+  }
+]
