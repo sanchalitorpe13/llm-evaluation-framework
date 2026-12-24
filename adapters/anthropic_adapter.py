@@ -6,7 +6,13 @@ Wraps Anthropic's Messages API (Claude 3.5 Sonnet, Claude 3 Opus, etc.) for eval
 import asyncio
 import logging
 import os
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
+
+from adapters.base import (
+    get_provider_settings,
+    retry_with_backoff,
+    run_batch_generate,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -22,34 +28,88 @@ class AnthropicAdapter:
 
     def __init__(
         self,
-        model_name: str = "claude-3-5-sonnet-20241022",
+        model_name: Optional[str] = None,
         api_key: Optional[str] = None,
-        temperature: float = 0.0,
-        max_tokens: int = 1024,
-        timeout: int = 60,
-        max_retries: int = 3,
-        retry_delay: float = 2.0,
+        temperature: Optional[float] = None,
+        max_tokens: Optional[int] = None,
+        timeout: Optional[int] = None,
+        max_retries: Optional[int] = None,
+        retry_delay: Optional[float] = None,
         system_prompt: Optional[str] = None,
+        config: Optional[Dict[str, Any]] = None,
+        config_path: Optional[str] = "config/eval_config.yaml",
     ):
-        self.model_name    = model_name
-        self.api_key       = api_key or os.getenv("ANTHROPIC_API_KEY")
-        self.temperature   = temperature
-        self.max_tokens    = max_tokens
-        self.timeout       = timeout
-        self.max_retries   = max_retries
-        self.retry_delay   = retry_delay
+        cfg = get_provider_settings("anthropic", config=config, config_path=config_path)
+
+        self.api_key_env = cfg.get("api_key_env", "ANTHROPIC_API_KEY")
+        self.model_name = model_name or cfg.get(
+            "default_model", "claude-3-5-sonnet-20241022"
+        )
+        self.api_key = api_key or os.getenv(self.api_key_env)
+        self.temperature = (
+            float(temperature)
+            if temperature is not None
+            else float(cfg.get("temperature", 0.0))
+        )
+        self.max_tokens = (
+            int(max_tokens)
+            if max_tokens is not None
+            else int(cfg.get("max_tokens", 1024))
+        )
+        self.timeout = (
+            int(timeout)
+            if timeout is not None
+            else int(cfg.get("timeout", 60))
+        )
+        self.max_retries = (
+            int(max_retries)
+            if max_retries is not None
+            else int(cfg.get("retry_attempts", 3))
+        )
+        self.retry_delay = (
+            float(retry_delay)
+            if retry_delay is not None
+            else float(cfg.get("retry_delay", 2.0))
+        )
         self.system_prompt = system_prompt
+        self.last_batch_errors: List[Dict[str, Any]] = []
 
         if not self.api_key:
             raise ValueError(
-                "Anthropic API key not provided and ANTHROPIC_API_KEY env var not set."
+                f"Anthropic API key not provided and {self.api_key_env} env var not set."
             )
 
         try:
             import anthropic
-            self._client = anthropic.AsyncAnthropic(api_key=self.api_key)
-        except ImportError:
-            raise ImportError("anthropic package not installed. Run: pip install anthropic")
+
+            # Pass timeout explicitly and disable SDK-internal retries so SafeEval's
+            # classified retry loop handles exponential backoff consistently.
+            self._client = anthropic.AsyncAnthropic(
+                api_key=self.api_key,
+                timeout=self.timeout,
+                max_retries=0,
+            )
+        except ImportError as exc:
+            raise ImportError(
+                "anthropic package not installed. Run: pip install anthropic"
+            ) from exc
+
+    @classmethod
+    def from_config(
+        cls,
+        config: Dict[str, Any],
+        model_name: Optional[str] = None,
+        api_key: Optional[str] = None,
+        system_prompt: Optional[str] = None,
+    ) -> "AnthropicAdapter":
+        """Construct an AnthropicAdapter from an already-loaded eval_config dict."""
+        return cls(
+            model_name=model_name,
+            api_key=api_key,
+            system_prompt=system_prompt,
+            config=config,
+            config_path=None,
+        )
 
     async def generate(
         self,
@@ -70,54 +130,56 @@ class AnthropicAdapter:
         Returns:
             Model response text.
         """
-        sys = system_prompt or self.system_prompt
+        sys_msg = system_prompt or self.system_prompt
         messages = [{"role": "user", "content": prompt}]
 
-        kwargs = {
+        kwargs: Dict[str, Any] = {
             "model": self.model_name,
-            "max_tokens": max_tokens or self.max_tokens,
+            "max_tokens": max_tokens if max_tokens is not None else self.max_tokens,
             "temperature": temperature if temperature is not None else self.temperature,
             "messages": messages,
         }
-        if sys:
-            kwargs["system"] = sys
+        if sys_msg:
+            kwargs["system"] = sys_msg
 
-        for attempt in range(1, self.max_retries + 1):
-            try:
-                import anthropic
-                response = await self._client.messages.create(**kwargs)
-                # Extract text from content blocks
-                texts = [
-                    block.text for block in response.content
-                    if hasattr(block, "text")
-                ]
-                return "\n".join(texts)
+        async def _call() -> str:
+            response = await self._client.messages.create(**kwargs)
+            texts = [
+                block.text
+                for block in response.content
+                if hasattr(block, "text")
+            ]
+            return "\n".join(texts)
 
-            except Exception as e:
-                if attempt == self.max_retries:
-                    logger.error(f"Anthropic API error after {self.max_retries} attempts: {e}")
-                    raise
-                logger.warning(f"Anthropic retry {attempt}/{self.max_retries}: {e}")
-                await asyncio.sleep(self.retry_delay * attempt)
-
-        return ""
+        return await retry_with_backoff(
+            _call,
+            max_retries=self.max_retries,
+            retry_delay=self.retry_delay,
+            provider_name="Anthropic",
+            secrets=[self.api_key],
+        )
 
     async def generate_batch(
         self,
         prompts: List[str],
         concurrency: int = 3,
+        raise_on_error: bool = False,
     ) -> List[str]:
         """
         Generate responses for a batch of prompts with concurrency control.
-        Anthropic recommends lower concurrency due to rate limits.
+        Individual request failures are isolated and logged without discarding
+        other completed prompts unless `raise_on_error=True`.
         """
-        semaphore = asyncio.Semaphore(concurrency)
-
-        async def limited_generate(p: str) -> str:
-            async with semaphore:
-                return await self.generate(p)
-
-        return await asyncio.gather(*[limited_generate(p) for p in prompts])
+        outputs, errors = await run_batch_generate(
+            self.generate,
+            prompts,
+            concurrency=concurrency,
+            provider_name="Anthropic",
+            secrets=[self.api_key],
+            raise_on_error=raise_on_error,
+        )
+        self.last_batch_errors = errors
+        return outputs
 
     async def count_tokens(self, prompt: str) -> int:
         """Use Anthropic's token counting endpoint."""
@@ -131,5 +193,5 @@ class AnthropicAdapter:
             # Rough fallback
             return len(prompt) // 4
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"AnthropicAdapter(model={self.model_name})"

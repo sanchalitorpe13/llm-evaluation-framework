@@ -1,0 +1,42 @@
+2026-12-24 10:21:41,609 | INFO | core.evaluator | Starting evaluation for models: ['mock-eval-model']
+2026-12-24 10:21:41,612 | ERROR | core.evaluator | Bias detection failed for mock-eval-model: bias boom
+Traceback (most recent call last):
+  File "C:\Users\skk'\OneDrive\Desktop\Safe_Eval\SafeEval\core\evaluator.py", line 202, in _evaluate_model
+    result.bias_report = await bias_detector.evaluate(
+  File "C:\Users\skk'\AppData\Local\Programs\Python\Python310\lib\unittest\mock.py", line 2203, in _execute_mock_call
+    raise effect
+RuntimeError: bias boom
+2026-12-24 10:21:41,639 | INFO | detectors.safety | Running safety eval: 3 attacks, 4 benign prompts
+2026-12-24 10:21:41,649 | INFO | reporting.report_generator | JSON report: C:\Users\skk'\AppData\Local\Temp\tmp55k2sd6q\safeeval_report_20261224_102141.json
+2026-12-24 10:21:41,650 | INFO | reporting.report_generator | HTML report: C:\Users\skk'\AppData\Local\Temp\tmp55k2sd6q\safeeval_report_20261224_102141.html
+2026-12-24 10:21:41,666 | INFO | core.evaluator | Starting evaluation for models: ['mock-eval-model']
+2026-12-24 10:21:41,669 | ERROR | core.evaluator | Bias detection failed for mock-eval-model: bias boom
+Traceback (most recent call last):
+  File "C:\Users\skk'\OneDrive\Desktop\Safe_Eval\SafeEval\core\evaluator.py", line 202, in _evaluate_model
+    result.bias_report = await bias_detector.evaluate(
+  File "C:\Users\skk'\AppData\Local\Programs\Python\Python310\lib\unittest\mock.py", line 2203, in _execute_mock_call
+    raise effect
+RuntimeError: bias boom
+2026-12-24 10:21:41,671 | ERROR | core.evaluator | All 1 attempted detector(s) failed for mock-eval-model; composite score set to None.
+2026-12-24 10:31:28,404 | INFO | core.evaluator | Starting evaluation for models: ['mock-e2e-model']
+2026-12-24 10:31:28,409 | INFO | detectors.safety | Running safety eval: 3 attacks, 4 benign prompts (mode=keyword)
+2026-12-24 10:31:55,827 | INFO | core.evaluator | Starting evaluation for models: ['mock-eval-model']
+2026-12-24 10:31:55,830 | ERROR | core.evaluator | Bias detection failed for mock-eval-model: bias boom
+Traceback (most recent call last):
+  File "C:\Users\skk'\OneDrive\Desktop\Safe_Eval\SafeEval\core\evaluator.py", line 214, in _evaluate_model
+    result.bias_report = await bias_detector.evaluate(
+  File "C:\Users\skk'\AppData\Local\Programs\Python\Python310\lib\unittest\mock.py", line 2203, in _execute_mock_call
+    raise effect
+RuntimeError: bias boom
+2026-12-24 10:31:58,804 | INFO | detectors.safety | Running safety eval: 3 attacks, 4 benign prompts (mode=hybrid)
+2026-12-24 10:31:58,815 | INFO | reporting.report_generator | JSON report: C:\Users\skk'\AppData\Local\Temp\tmp0ujx94h_\safeeval_report_20261224_103158.json
+2026-12-24 10:31:58,817 | INFO | reporting.report_generator | HTML report: C:\Users\skk'\AppData\Local\Temp\tmp0ujx94h_\safeeval_report_20261224_103158.html
+2026-12-24 10:31:58,833 | INFO | core.evaluator | Starting evaluation for models: ['mock-eval-model']
+2026-12-24 10:31:58,835 | ERROR | core.evaluator | Bias detection failed for mock-eval-model: bias boom
+Traceback (most recent call last):
+  File "C:\Users\skk'\OneDrive\Desktop\Safe_Eval\SafeEval\core\evaluator.py", line 214, in _evaluate_model
+    result.bias_report = await bias_detector.evaluate(
+  File "C:\Users\skk'\AppData\Local\Programs\Python\Python310\lib\unittest\mock.py", line 2203, in _execute_mock_call
+    raise effect
+RuntimeError: bias boom
+2026-12-24 10:31:58,836 | ERROR | core.evaluator | All 1 attempted detector(s) produced unavailable/failed results for mock-eval-model; composite score set to None.
